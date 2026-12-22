@@ -30,7 +30,7 @@ public class ResumeExtractionService {
     @Value("${app.groq.api-url:https://api.groq.com/openai/v1/chat/completions}")
     private String groqUrl;
 
-    @Value("${app.groq.model:llama-3.3-70b-versatile}")
+    @Value("${app.groq.model:openai/gpt-oss-120b}")
     private String groqModel;
 
     public ParsedResumeDTO extractStructuredData(String rawText) throws Exception {
@@ -99,7 +99,7 @@ public class ResumeExtractionService {
         Map<String, Object> userMessage = Map.of("role", "user", "content", "Resume Text:\n" + rawText);
         Map<String, Object> responseFormat = Map.of("type", "json_object");
 
-        String effectiveModel = (groqModel != null && !groqModel.contains("llama-3.3-70b-versatile")) ? groqModel : "groq/compound-mini";
+        String effectiveModel = (groqModel != null && !groqModel.isBlank()) ? groqModel : "openai/gpt-oss-120b";
 
         Map<String, Object> requestBody = new HashMap<>();
         requestBody.put("model", effectiveModel);

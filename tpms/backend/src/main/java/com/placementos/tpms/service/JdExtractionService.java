@@ -33,7 +33,7 @@ public class JdExtractionService {
     @Value("${app.groq.api-url:https://api.groq.com/openai/v1/chat/completions}")
     private String groqUrl;
 
-    @Value("${app.groq.model:groq/compound-mini}")
+    @Value("${app.groq.model:openai/gpt-oss-120b}")
     private String groqModel;
 
     public RoleProfileDTO extractJdFromText(String jdText) throws Exception {

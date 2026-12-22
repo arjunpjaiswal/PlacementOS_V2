@@ -2,9 +2,34 @@
 # PlacementOS - Start All Microservices Locally
 # ========================================================
 
+# ========================================================
+# Configuration: Set your credentials and keys below
+# ========================================================
+$env:SPRING_DATASOURCE_USERNAME = "root"
+if ([string]::IsNullOrWhiteSpace($env:SPRING_DATASOURCE_PASSWORD)) {
+    $env:SPRING_DATASOURCE_PASSWORD = ""
+}
+
+# Groq API Key (Optional: leave empty to run in simulated mock mode)
+if ([string]::IsNullOrWhiteSpace($env:GROQ_API_KEY)) {
+    $env:GROQ_API_KEY = ""
+}
+if ([string]::IsNullOrWhiteSpace($env:GROQ_API_KEY)) {
+    $env:GROQ_MOCK_MODE = "true"
+} else {
+    $env:GROQ_MOCK_MODE = "false"
+}
+
 Write-Host "========================================================" -ForegroundColor Cyan
 Write-Host "       Starting PlacementOS Microservices Locally       " -ForegroundColor Cyan
 Write-Host "========================================================" -ForegroundColor Cyan
+
+Write-Host "`nDatabase User: $env:SPRING_DATASOURCE_USERNAME" -ForegroundColor Gray
+if ($env:GROQ_MOCK_MODE -eq "true") {
+    Write-Host "Groq LLM:      Offline Mock Mode (No key provided)" -ForegroundColor Gray
+} else {
+    Write-Host "Groq LLM:      Live API Mode" -ForegroundColor Gray
+}
 
 $root = $PSScriptRoot
 

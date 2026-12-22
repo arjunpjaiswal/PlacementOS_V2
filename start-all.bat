@@ -1,8 +1,31 @@
 @echo off
+:: ========================================================
+:: PlacementOS Configuration
+:: Set your credentials and keys below:
+:: ========================================================
+set "SPRING_DATASOURCE_USERNAME=root"
+if not defined SPRING_DATASOURCE_PASSWORD set "SPRING_DATASOURCE_PASSWORD="
+
+:: Groq API Key (Optional: leave blank to run in simulated mock mode)
+if not defined GROQ_API_KEY set "GROQ_API_KEY="
+if "%GROQ_API_KEY%"=="" (
+    set "GROQ_MOCK_MODE=true"
+) else (
+    set "GROQ_MOCK_MODE=false"
+)
+
 echo ========================================================
 echo           Starting PlacementOS Services Locally
 echo ========================================================
 echo.
+echo Database User: %SPRING_DATASOURCE_USERNAME%
+if "%GROQ_API_KEY%"=="" (
+    echo Groq LLM:      Offline Mock Mode (No key provided)
+) else (
+    echo Groq LLM:      Live API Mode
+)
+echo.
+
 echo [1/4] Starting TPMS Backend (Port 8081)...
 start "TPMS Backend (8081)" cmd /k "cd /d %~dp0\tpms\backend && mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=demo"
 
